@@ -1,0 +1,308 @@
+{
+  "currency": {
+    "gold": "Gold",
+    "goldPerSecond": "Gold/s"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif"
+  },
+  "actions": {
+    "validate": "Valider",
+    "buy": "Acheter",
+    "sell": "Vendre",
+    "equip": "Équiper",
+    "close": "Fermer",
+    "attack": "Attaquer",
+    "flee": "Fuir"
+  },
+  "stats": {
+    "level": "Niveau",
+    "exp": "Exp",
+    "strength": "Force",
+    "dexterity": "Dextérité",
+    "intelligence": "Intelligence",
+    "charisma": "Charisme",
+    "hp": "Points de vie",
+    "mana": "Mana",
+    "equipment": "Équipement",
+    "weapon": "Arme",
+    "armor": "Armure",
+    "trinket": "Accessoire",
+    "none": "Aucun",
+    "noneFeminine": "Aucune",
+    "short": {
+      "strength": "FOR",
+      "dexterity": "DEX",
+      "intelligence": "INT",
+      "charisma": "CHA",
+      "hpMax": "PV",
+      "manaMax": "MANA"
+    }
+  },
+  "classes": {
+    "commoner": "Roturier"
+  },
+  "character": {
+    "sheet": "Feuille de personnage",
+    "name": {
+      "label": "Nom",
+      "placeholder": "Choisir un nom"
+    }
+  },
+  "professions": {
+    "title": "Métiers",
+    "subtitle": "(Paysan)",
+    "description": "Ici tu trouveras les actions permettant de gagner de l'or."
+  },
+  "work": {
+    "fields": "Travailler aux champs",
+    "fieldsReward": "+1 Gold",
+    "guard": "Videur dans une taverne",
+    "guardReward": "+5 Gold"
+  },
+  "squire": {
+    "hire": "Employer un garçon d'écurie",
+    "cost": "-50 Gold",
+    "hired": "Garçon d'écurie embauché",
+    "reward": "+{amount} Gold / seconde",
+    "level": "Niveau de l'écuyer",
+    "upgrade": "Améliorer l'écuyer",
+    "upgradeCost": "Coût : {cost} Gold",
+    "sendQuest": "Envoyer en quête",
+    "questDuration": "20s",
+    "questRemaining": "Retour dans {time}s",
+    "questStart": "Je pars en quête, je reviens vite !",
+    "questComplete": "Mission accomplie ! +{gold} Gold.",
+    "upgradeLine": "Je me sens plus fort. Niveau {level} !",
+    "questing": "Écuyer en quête",
+    "sick": "Écuyer malade",
+    "sickLine": "Je ne me sens pas bien... je dois me reposer.",
+    "sickRemaining": "Malade encore {time}s",
+    "intro": "L'écuyer retrousse ses manches...",
+    "questLines": [
+      "Pourquoi toutes les portes sont fermées à clé ?",
+      "Si je trouve un coffre, je le partage (peut-être).",
+      "Je crois que je suis perdu.",
+      "Je viens de marcher dans un truc bizarre...",
+      "Je connais un raccourci… enfin, je crois.",
+      "Je pars chercher de la gloire et un peu d'or.",
+      "J'ai croisé un marchand louche, il pouvait réparer ma charette à distance.",
+      "Pourquoi je dois faire ça ?.",
+      "Je reviens avec de bonnes nouvelles, enfin j'espère.",
+      "Le destin m'attend, et il a intérêt à être poli.",
+      "Si je ne reviens pas, dites à ma bêche que je l'aime.",
+      "L'humidité n'est pas bonne pour mon asthme."
+    ],
+    "lines": [
+      "J'ai labouré plus de lignes qu'un scribe pressé !",
+      "Si la sueur valait de l'or, on serait riches.",
+      "Les champs sont vastes, mes bottes sont petites.",
+      "Je bêchais si vite que le vent m'a salué.",
+      "Encore une botte de foin et je monte de niveau !",
+      "La charrue et moi, on ne fait plus qu'un.",
+      "Je cours entre les sillons comme un lapin nerveux.",
+      "Le blé pousse, mes muscles aussi.",
+      "Mon seau est plein, mon courage aussi.",
+      "Le soleil tape fort, mais je tape plus fort !",
+      "J'ai juré fidélité au râteau.",
+      "Le champ m'appelle, je réponds présent.",
+      "J'ai dompté une mule récalcitrante. Presque.",
+      "La terre est dure, mon front l'est aussi.",
+      "J'ai compté les sillons : beaucoup trop.",
+      "Chaque graine plantée est une victoire.",
+      "J'ai sauvé un épouvantail de l'ennui.",
+      "La brouette grince, moi je chante.",
+      "J'ai couru plus que le coq ce matin !",
+      "Si je continue, on pourra acheter un second râteau."
+    ]
+  },
+  "investments": {
+    "title": "Investissements",
+    "subtitle": "Revenus passifs",
+    "hired": "engagé",
+    "perSecond": "+{amount} Gold / seconde",
+    "requirements": "{cost} Gold · niv {level}"
+  },
+  "adventures": {
+    "title": "Aventures",
+    "subtitle": "(Roturier)",
+    "promptName": "Saisi un nom pour partir à l'aventure !",
+    "description": "Ici tu trouveras les aventures te faisant gagner de l'expérience.",
+    "buyLicense": "Acheter une licence d'aventurier",
+    "licenseCost": "-100 Gold",
+    "tavern": "Taverne",
+    "blacksmith": "Forgeron",
+    "library": "Bibliothèque",
+    "castle": "Château",
+    "dungeon": "Donjon"
+  },
+  "adventure": {
+    "tavern": {
+      "title": "La Taverne",
+      "text": "L'air est chargé d'histoires et de rires. Les chopes s'entrechoquent tandis que les rumeurs d'aventure se propagent."
+    },
+    "blacksmith": {
+      "title": "Le Forgeron",
+      "text": "Le marteau résonne comme un tambour de guerre. Chaque étincelle promet une lame qui changera un destin."
+    },
+    "library": {
+      "title": "La Bibliothèque",
+      "text": "Des rangées de grimoires attendent des yeux curieux. Ici, le savoir murmure aux aventuriers patients."
+    },
+    "castle": {
+      "title": "Le Château",
+      "text": "Les drapeaux claquent au vent et les gardes veillent. Derrière ces murs, des secrets se trament."
+    },
+    "dungeon": {
+      "title": "Le Donjon",
+      "text": "Une humidité froide s'accroche aux pierres. Chaque pas résonne comme une promesse de danger."
+    }
+  },
+  "modal": {
+    "summary": {
+      "gold": "Or",
+      "level": "Niveau",
+      "hp": "PV",
+      "mana": "Mana"
+    },
+    "taskRemaining": "Temps restant : {time}",
+    "tavernQuestTitle": "Prendre une petite quête (6-10s)",
+    "tavernQuestDesc": "Tu acceptes une mission simple et efficace.",
+    "tavernQuestHint": "Gain d'or et d'expérience, avec une petite chance de loot.",
+    "tavernRestTitle": "Se reposer (rend tous les PV)",
+    "tavernRestDesc": "Tu reprends des forces au coin du feu.",
+    "blacksmithShop": "Boutique du forgeron",
+    "equipped": "Équipé",
+    "inventory": "Inventaire",
+    "inventoryEmpty": "Aucun équipement en réserve.",
+    "bonus": "Bonus : {bonuses}",
+    "requirements": "Pré requis : {requirements}",
+    "libraryStudy": "Étudier la magie ({cost} Gold)",
+    "libraryHint": "Améliore l'intelligence, la mana et l'expérience.",
+    "castleQuest": "Quête royale (14-20s)",
+    "castleReq": "Niveau 3 requis pour impressionner le château.",
+    "castleHint": "Récompenses élevées et loot rare.",
+    "dungeonFight": "Affronter un monstre",
+    "monster": "Monstre",
+    "monsterHp": "PV monstre",
+    "yourHp": "Vos PV",
+    "battleLog": "Journal d'aventure",
+    "battleEmpty": "Aucun événement récent."
+  },
+  "castleQuest": {
+    "intro": {
+      "title": "Audience royale",
+      "text": "Le capitaine des gardes te laisse choisir ta première approche.",
+      "choiceHall": "Tenter l'audience",
+      "choiceLibrary": "Se faufiler vers les archives"
+    },
+    "courtRoll": {
+      "title": "Salon d'apparat",
+      "text": "Les courtisans te jaugent. Saura-tu convaincre la cour ?"
+    },
+    "libraryRoll": {
+      "title": "Archives scellées",
+      "text": "Des registres anciens cachent un secret. Peux-tu les déchiffrer ?"
+    },
+    "puzzle": {
+      "title": "Énigme héraldique",
+      "text": "Sur un blason, trois symboles. Lequel ouvre le passage ?",
+      "optionMoon": "La lune",
+      "optionCrown": "La couronne",
+      "optionRiver": "La rivière"
+    },
+    "combat": {
+      "title": "Duel inattendu",
+      "text": "Une silhouette armée surgit. Il faut se battre."
+    },
+    "reward": {
+      "title": "Faveur du château",
+      "text": "La cour te remercie. Une récompense t'attend."
+    },
+    "fail": {
+      "title": "Échec diplomatique",
+      "text": "Tu es reconduit hors des murs. La quête s'achève."
+    },
+    "actions": {
+      "roll": "Tenter un jet de {stat} (DC {dc})",
+      "fight": "Engager le combat",
+      "claim": "Récupérer la récompense",
+      "close": "Quitter le château"
+    },
+    "rollResult": "Résultat : {total} (DC {dc}) · {outcome}",
+    "success": "Succès",
+    "failure": "Échec",
+    "logs": {
+      "start": "Tu entres dans le château, les regards se tournent vers toi.",
+      "chooseHall": "Tu avances vers le salon d'apparat.",
+      "chooseLibrary": "Tu files vers les archives scellées.",
+      "courtSuccess": "La cour est impressionnée par ton assurance.",
+      "courtFail": "Tes mots trébuchent, la cour devient méfiante.",
+      "librarySuccess": "Tu déchiffres les registres sans trembler.",
+      "libraryFail": "Les archives résistent, un piège se déclenche.",
+      "puzzleSuccess": "Le blason s'illumine, un passage s'ouvre.",
+      "puzzleFail": "Un cliquetis métallique annonce un danger.",
+      "combatSuccess": "Tu repousses l'assaillant du château.",
+      "combatFail": "Le duel tourne mal, tu es forcé de reculer.",
+      "reward": "Récompense obtenue : +{gold} Gold, +{exp} exp.",
+      "fail": "Tu quittes le château sans récompense."
+    }
+  },
+  "income": {
+    "foreman": "Contremaître",
+    "merchant": "Marchand itinérant"
+  },
+  "time": {
+    "secondsShort": "{count}s",
+    "minutesSecondsShort": "{minutes}m {seconds}s"
+  },
+  "items": {
+    "rustySword": "Épée rouillée",
+    "oakStaff": "Bâton de chêne",
+    "leatherArmor": "Armure de cuir",
+    "ironArmor": "Cotte de fer",
+    "luckCharm": "Charme de chance",
+    "sageRing": "Anneau du sage",
+    "fallback": "Branche usée"
+  },
+  "monsters": {
+    "caveGhoul": "Goule des caves",
+    "giantRat": "Rat géant",
+    "thiefSkeleton": "Squelette voleur",
+    "cryptSpider": "Araignée des cryptes",
+    "darkGoblin": "Gobelin noir",
+    "wanderer": "Créature errante",
+    "ambience": {
+      "caveGhoul": "Un souffle glacé traverse la caverne. La goule avance en grattant la pierre.",
+      "giantRat": "Des griffes raclent le sol humide. Le rat géant bondit de l'ombre.",
+      "thiefSkeleton": "Des os cliquettent dans l'obscurité. Le squelette se rapproche à pas feutrés.",
+      "cryptSpider": "Une toile vibre au plafond. L'araignée des cryptes descend lentement.",
+      "darkGoblin": "Un rire strident résonne. Le gobelin noir surgit, lame levée.",
+      "wanderer": "Une présence inconnue se glisse entre les pierres. Quelque chose t'observe."
+    }
+  },
+  "logs": {
+    "levelUp": "Niveau supérieur ! Tes statistiques augmentent.",
+    "questCompleted": "Quête terminée : +{gold} Gold, +{exp} exp.",
+    "bonusLoot": "Récompense bonus : {item} !",
+    "studyCompleted": "Étude terminée : +{exp} exp.",
+    "arcaneBoost": "Les arcanes renforcent ton esprit.",
+    "castleLoot": "Butin du château : {item} !",
+    "victory": "Victoire ! +{gold} Gold, +{exp} exp.",
+    "dungeonLoot": "Butin du donjon : {item} !",
+    "dungeonDefeat": "Défaite au donjon... Tu te relèves amoindri.",
+    "dungeonRetreat": "Tu bats en retraite du donjon.",
+    "blacksmithObtain": "Tu obtiens {item} chez le forgeron.",
+    "blacksmithEquip": "{item} est équipé.",
+    "blacksmithSell": "Tu vends {item} pour {gold} Gold.",
+    "tavernRest": "Tu récupères toute ta santé.",
+    "incomeForeman": "Un contremaître supervise désormais les champs.",
+    "incomeMerchant": "Un marchand itinérant rapporte des profits réguliers.",
+    "battleSpawn": "Un {monster} surgit du donjon !",
+    "battleHit": "Tu touches {monster} pour {damage} dégâts.",
+    "battleMiss": "Ton attaque rate {monster}.",
+    "battleEvade": "Tu esquives l'attaque du {monster}.",
+    "battleMonsterHit": "Le {monster} frappe et inflige {damage} dégâts."
+  }
+}
