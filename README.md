@@ -1,4 +1,4 @@
-# Idle Game — Documentation
+# Idle Quest Adventure — Documentation
 
 Un idle game médiéval en Vue/Nuxt avec progression du personnage, métiers, aventures, équipements, loot et combats au tour par tour.
 
@@ -48,7 +48,7 @@ pnpm install
 pnpm dev
 ```
 
-L’application démarre sur http://localhost:3000
+L’application démarre sur http://localhost:3001
 
 ## Structure du projet
 
