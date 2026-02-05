@@ -154,3 +154,8 @@ Les réglages de gameplay sont centralisés :
 - Si les sprites ne s’affichent pas : vérifier [public/Sprites](public/Sprites).
 - Si l’UI ne se met pas à jour : relancer `pnpm dev`.
 - Les erreurs de types se trouvent dans l’onglet “Problems” de VS Code.
+
+## Crédits & génération
+
+- Environ 80% du code a été généré par IA.
+- Les images ont été générées par Gemini.
