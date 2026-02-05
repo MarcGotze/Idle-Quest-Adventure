@@ -1,4 +1,4 @@
-import type { Ref } from "vue";
+import type { ComputedRef, Ref } from "vue";
 import type { Character } from "./types";
 import { rollDie } from "./utils";
 
@@ -13,6 +13,7 @@ type LibraryOptions = {
   addExp: (amount: number) => void;
   pushLog: (message: string) => void;
   character: Ref<Character>;
+  heroName: ComputedRef<string>;
   t: (key: string, params?: Record<string, any>) => string;
 };
 
@@ -22,6 +23,7 @@ export function useLibrary({
   addExp,
   pushLog,
   character,
+  heroName,
   t,
 }: LibraryOptions) {
   const studyMagic = () => {
@@ -40,9 +42,14 @@ export function useLibrary({
           character.value.intelligence += 1;
           character.value.manaMax += 2;
           character.value.mana = character.value.manaMax;
-          pushLog(t("logs.arcaneBoost"));
+          pushLog(t("logs.arcaneBoost", { name: heroName.value }));
         }
-        pushLog(t("logs.studyCompleted", { exp: expGain }));
+        pushLog(
+          t("logs.studyCompleted", {
+            exp: expGain,
+            name: heroName.value,
+          }),
+        );
       },
     );
   };

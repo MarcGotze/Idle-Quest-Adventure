@@ -80,6 +80,7 @@ type CastleOptions = {
   inventory: Ref<Equipment[]>;
   character: Ref<Character>;
   effectiveStats: ComputedRef<Stats>;
+  heroName: ComputedRef<string>;
   t: (key: string, params?: Record<string, any>) => string;
 };
 
@@ -91,6 +92,7 @@ export function useCastle({
   inventory,
   character,
   effectiveStats,
+  heroName,
   t,
 }: CastleOptions) {
   const castleQuest = ref<{
@@ -233,7 +235,9 @@ export function useCastle({
     if (isBlocked() || castleQuest.value.active) return false;
     castleQuest.value.active = true;
     castleQuest.value.stepId = "intro";
-    castleQuest.value.log = [t("castleQuest.logs.start")];
+    castleQuest.value.log = [
+      t("castleQuest.logs.start", { name: heroName.value }),
+    ];
     castleQuest.value.lastRoll = null;
     castleQuest.value.monster = null;
     return true;
@@ -244,7 +248,9 @@ export function useCastle({
     if (step.type === "choice") {
       const option = step.options.find((entry) => entry.id === optionId);
       if (!option) return;
-      if (option.logKey) pushQuestLog(t(option.logKey));
+      if (option.logKey) {
+        pushQuestLog(t(option.logKey, { name: heroName.value }));
+      }
       castleQuest.value.stepId = option.next;
       castleQuest.value.lastRoll = null;
       return;
@@ -252,7 +258,11 @@ export function useCastle({
     if (step.type === "puzzle") {
       const option = step.options.find((entry) => entry.id === optionId);
       if (!option) return;
-      pushQuestLog(t(option.correct ? step.successLogKey : step.failLogKey));
+      pushQuestLog(
+        t(option.correct ? step.successLogKey : step.failLogKey, {
+          name: heroName.value,
+        }),
+      );
       castleQuest.value.stepId = option.correct
         ? step.successNext
         : step.failNext;
@@ -273,7 +283,11 @@ export function useCastle({
       dc: step.dc,
       success,
     };
-    pushQuestLog(t(success ? step.successLogKey : step.failLogKey));
+    pushQuestLog(
+      t(success ? step.successLogKey : step.failLogKey, {
+        name: heroName.value,
+      }),
+    );
     castleQuest.value.stepId = success ? step.successNext : step.failNext;
   };
 
@@ -299,12 +313,12 @@ export function useCastle({
       success,
     };
     if (success) {
-      pushQuestLog(t(step.successLogKey));
+      pushQuestLog(t(step.successLogKey, { name: heroName.value }));
       castleQuest.value.stepId = step.successNext;
     } else {
       const damage = 6 + monster.attack;
       character.value.hp = Math.max(1, character.value.hp - damage);
-      pushQuestLog(t(step.failLogKey));
+      pushQuestLog(t(step.failLogKey, { name: heroName.value }));
       castleQuest.value.stepId = step.failNext;
     }
   };
@@ -319,10 +333,27 @@ export function useCastle({
     if (Math.random() < 0.45) {
       const loot = generateLoot(true);
       inventory.value.push(loot);
-      pushLog(t("logs.castleLoot", { item: t(loot.name) }));
+      pushLog(
+        t("logs.castleLoot", {
+          item: t(loot.name),
+          name: heroName.value,
+        }),
+      );
     }
-    pushLog(t("logs.questCompleted", { gold: goldGain, exp: expGain }));
-    pushQuestLog(t(step.logKey, { gold: goldGain, exp: expGain }));
+    pushLog(
+      t("logs.questCompleted", {
+        gold: goldGain,
+        exp: expGain,
+        name: heroName.value,
+      }),
+    );
+    pushQuestLog(
+      t(step.logKey, {
+        gold: goldGain,
+        exp: expGain,
+        name: heroName.value,
+      }),
+    );
     castleQuest.value.active = false;
     castleQuest.value.stepId = null;
     castleQuest.value.lastRoll = null;
@@ -332,7 +363,7 @@ export function useCastle({
   const endCastleQuest = () => {
     const step = castleStep.value;
     if (step.type !== "fail") return;
-    pushQuestLog(t(step.logKey));
+    pushQuestLog(t(step.logKey, { name: heroName.value }));
     castleQuest.value.active = false;
     castleQuest.value.stepId = null;
     castleQuest.value.lastRoll = null;

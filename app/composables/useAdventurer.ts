@@ -22,6 +22,12 @@ export function useAdventurer(count: any) {
   const battle = ref<BattleState | null>(null);
   const { t } = useI18n();
 
+  const heroName = computed(() => {
+    const trimmed = characterName.value.trim();
+    if (isNameLocked.value && trimmed) return trimmed;
+    return t("logs.heroFallback");
+  });
+
   const pushLog = (message: string) => {
     activityLog.value.unshift(message);
     if (activityLog.value.length > 5) activityLog.value.pop();
@@ -32,6 +38,7 @@ export function useAdventurer(count: any) {
     if (!trimmed) return;
     characterName.value = trimmed;
     isNameLocked.value = true;
+    pushLog(t("logs.nameChosen", { name: characterName.value }));
   };
 
   const checkUnlock = () => {
@@ -77,6 +84,7 @@ export function useAdventurer(count: any) {
     inventory,
     character,
     effectiveStats,
+    heroName,
     t,
   });
 
@@ -86,6 +94,7 @@ export function useAdventurer(count: any) {
     addExp,
     pushLog,
     character,
+    heroName,
     t,
   });
 
@@ -106,6 +115,7 @@ export function useAdventurer(count: any) {
     inventory,
     character,
     effectiveStats,
+    heroName,
     t,
   });
 
@@ -118,6 +128,7 @@ export function useAdventurer(count: any) {
     count,
     inventory,
     pushLog,
+    heroName,
     t,
   });
 

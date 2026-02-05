@@ -15,6 +15,7 @@ type TavernOptions = {
   inventory: Ref<Equipment[]>;
   character: Ref<Character>;
   effectiveStats: ComputedRef<Stats>;
+  heroName: ComputedRef<string>;
   t: (key: string, params?: Record<string, any>) => string;
 };
 
@@ -26,6 +27,7 @@ export function useTavern({
   inventory,
   character,
   effectiveStats,
+  heroName,
   t,
 }: TavernOptions) {
   const restInTavern = () => {
@@ -39,17 +41,28 @@ export function useTavern({
       t("modal.tavernRestDesc"),
       () => {
         character.value.hp = effectiveStats.value.hpMax;
-        pushLog(t("logs.tavernRest"));
+        pushLog(t("logs.tavernRest", { name: heroName.value }));
       },
     );
   };
 
   const startTavernQuest = () => {
+    const ambienceKeys = [
+      "modal.tavernQuestAmbience.one",
+      "modal.tavernQuestAmbience.two",
+      "modal.tavernQuestAmbience.three",
+      "modal.tavernQuestAmbience.four",
+      "modal.tavernQuestAmbience.five",
+      "modal.tavernQuestAmbience.six",
+    ];
+    const ambienceKey =
+      ambienceKeys[Math.floor(Math.random() * ambienceKeys.length)] ??
+      "modal.tavernQuestDesc";
     const duration = 6000 + rollDie(4) * 1000;
     return startTask(
       t("modal.tavernQuestTitle"),
       duration,
-      t("modal.tavernQuestDesc"),
+      t(ambienceKey, { name: heroName.value }),
       () => {
         const goldGain = 12 + rollDie(8);
         const expGain = 14 + rollDie(10);
@@ -58,9 +71,20 @@ export function useTavern({
         if (Math.random() < 0.2) {
           const loot = generateLoot();
           inventory.value.push(loot);
-          pushLog(t("logs.bonusLoot", { item: t(loot.name) }));
+          pushLog(
+            t("logs.bonusLoot", {
+              item: t(loot.name),
+              name: heroName.value,
+            }),
+          );
         }
-        pushLog(t("logs.questCompleted", { gold: goldGain, exp: expGain }));
+        pushLog(
+          t("logs.questCompleted", {
+            gold: goldGain,
+            exp: expGain,
+            name: heroName.value,
+          }),
+        );
       },
     );
   };

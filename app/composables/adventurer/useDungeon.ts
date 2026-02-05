@@ -11,6 +11,7 @@ type DungeonOptions = {
   count: Ref<number>;
   inventory: Ref<Equipment[]>;
   pushLog: (message: string) => void;
+  heroName: ComputedRef<string>;
   t: (key: string, params?: Record<string, any>) => string;
 };
 
@@ -23,6 +24,7 @@ export function useDungeon({
   count,
   inventory,
   pushLog,
+  heroName,
   t,
 }: DungeonOptions) {
   const startDungeonBattle = () => {
@@ -32,7 +34,12 @@ export function useDungeon({
     battle.value = {
       monster,
       playerHp: stats.hpMax,
-      log: [t("logs.battleSpawn", { monster: t(monster.name) })],
+      log: [
+        t("logs.battleSpawn", {
+          monster: t(monster.name),
+          name: heroName.value,
+        }),
+      ],
       isPlayerTurn: true,
     };
     return true;
@@ -51,17 +58,21 @@ export function useDungeon({
         t("logs.battleMonsterHit", {
           monster: t(monster.name),
           damage,
+          name: heroName.value,
         }),
       );
     } else {
       battle.value.log.unshift(
-        t("logs.battleEvade", { monster: t(monster.name) }),
+        t("logs.battleEvade", {
+          monster: t(monster.name),
+          name: heroName.value,
+        }),
       );
     }
     character.value.hp = Math.max(0, battle.value.playerHp);
     if (battle.value.playerHp <= 0) {
       character.value.hp = Math.max(1, Math.floor(stats.hpMax * 0.3));
-      pushLog(t("logs.dungeonDefeat"));
+      pushLog(t("logs.dungeonDefeat", { name: heroName.value }));
       battle.value = null;
     } else {
       battle.value.isPlayerTurn = true;
@@ -78,11 +89,18 @@ export function useDungeon({
       const damage = rollDie(6) + Math.floor(stats.strength / 2);
       monster.hp = Math.max(0, monster.hp - damage);
       battle.value.log.unshift(
-        t("logs.battleHit", { monster: t(monster.name), damage }),
+        t("logs.battleHit", {
+          monster: t(monster.name),
+          damage,
+          name: heroName.value,
+        }),
       );
     } else {
       battle.value.log.unshift(
-        t("logs.battleMiss", { monster: t(monster.name) }),
+        t("logs.battleMiss", {
+          monster: t(monster.name),
+          name: heroName.value,
+        }),
       );
     }
     if (monster.hp <= 0) {
@@ -94,9 +112,20 @@ export function useDungeon({
       if (Math.random() < 0.4) {
         const loot = generateLoot(true);
         inventory.value.push(loot);
-        pushLog(t("logs.dungeonLoot", { item: t(loot.name) }));
+        pushLog(
+          t("logs.dungeonLoot", {
+            item: t(loot.name),
+            name: heroName.value,
+          }),
+        );
       }
-      pushLog(t("logs.victory", { gold: goldGain, exp: expGain }));
+      pushLog(
+        t("logs.victory", {
+          gold: goldGain,
+          exp: expGain,
+          name: heroName.value,
+        }),
+      );
       battle.value = null;
       return;
     }
@@ -106,7 +135,7 @@ export function useDungeon({
 
   const fleeBattle = () => {
     if (!battle.value) return;
-    pushLog(t("logs.dungeonRetreat"));
+    pushLog(t("logs.dungeonRetreat", { name: heroName.value }));
     battle.value = null;
   };
 
