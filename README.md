@@ -30,6 +30,10 @@ Un idle game médiéval en Vue/Nuxt avec progression du personnage, métiers, av
 - Inventaire, achat, équipement, vente.
 - Quêtes “idle” (tâches temporisées).
 - Combats au tour par tour avec jets de dés.
+- Quêtes royales narratives (choix, jets, énigmes, combat).
+- Système de compétences et magies avec mana, cooldowns et prérequis d’armes.
+- Titres du héros qui évoluent avec le niveau.
+- Ambiances dynamiques (monstres, quêtes courtes) et logs personnalisés.
 
 ## Prérequis
 
@@ -89,6 +93,7 @@ Assets :
 
 - Le héros commence avec 10 PV.
 - À chaque niveau, stats et PV/Mana max augmentent.
+- Le titre du héros évolue avec le niveau (roturier → légende).
 - Les bonus d’équipement s’ajoutent aux stats affichées.
 
 ### Métiers et revenus passifs
@@ -108,6 +113,7 @@ Les aventures se jouent via la modale :
 - **Forgeron** : boutique d’équipements, inventaire, achat, équipement et vente.
 - **Bibliothèque** : étude magique pour gagner de l’XP et améliorer l’intelligence.
 - **Château** : quêtes plus longues et plus lucratives (niveau requis).
+- **Château** : quêtes royales interactives (choix, jets, énigmes, combat, récompense).
 - **Donjon** : combat tour par tour, récompenses et loot.
 
 ### Équipements
@@ -120,6 +126,8 @@ Les aventures se jouent via la modale :
 - Bonus affichés dans la fiche perso et la boutique.
 - Pré requis de stats possibles (FOR/DEX/INT/CHA/PV/MANA).
 - Achat/Vente : la revente vaut 50% du prix.
+- Les compétences/magies nécessitent une arme adaptée (corps à corps, distance, magie).
+- Un achat affiche une modale d’info rappelant d’équiper l’objet.
 
 ### Loot
 
@@ -131,6 +139,7 @@ Les aventures se jouent via la modale :
 - Combat au tour par tour avec jets de dés.
 - Les dégâts et chances de toucher dépendent des stats du héros.
 - En cas de défaite, le héros revient avec une partie de ses PV.
+- Compétences et sorts utilisables en combat (mana, cooldowns, prérequis d’armes).
 
 ## Configuration rapide
 
