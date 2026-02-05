@@ -466,6 +466,10 @@
     :startDungeonBattle="startDungeonBattle"
     :playerAttack="playerAttack"
     :fleeBattle="fleeBattle"
+    :abilities="abilitiesUnlocked"
+    :abilityCooldowns="abilityCooldowns"
+    :useAbility="useAbility"
+    :abilityMatchesWeapon="abilityMatchesWeapon"
     @close="closeAdventureModal"
   />
 </template>
@@ -541,6 +545,10 @@ const {
   startDungeonBattle,
   playerAttack,
   fleeBattle,
+  useAbility,
+  abilitiesUnlocked,
+  abilityCooldowns,
+  abilityMatchesWeapon,
 } = useAdventurer(count);
 
 const { t } = useI18n();

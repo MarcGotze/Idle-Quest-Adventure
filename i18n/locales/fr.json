@@ -41,7 +41,13 @@
     }
   },
   "classes": {
-    "commoner": "Roturier"
+    "commoner": "Roturier",
+    "adventurer": "Aventurier",
+    "veteran": "Vétéran",
+    "knight": "Chevalier",
+    "champion": "Champion",
+    "hero": "Héros",
+    "legend": "Légende"
   },
   "character": {
     "sheet": "Feuille de personnage",
@@ -88,32 +94,32 @@
       "Je connais un raccourci… enfin, je crois.",
       "Je pars chercher de la gloire et un peu d'or.",
       "J'ai croisé un marchand louche, il pouvait réparer ma charette à distance.",
-      "Pourquoi je dois faire ça ?.",
+      "Pourquoi je dois faire ça ?",
       "Je reviens avec de bonnes nouvelles, enfin j'espère.",
       "Le destin m'attend, et il a intérêt à être poli.",
       "Si je ne reviens pas, dites à ma bêche que je l'aime.",
       "L'humidité n'est pas bonne pour mon asthme."
     ],
     "lines": [
-      "J'ai labouré plus de lignes qu'un scribe pressé !",
+      "Vivement ce soir pour une bonne bière à la taverne !",
       "Si la sueur valait de l'or, on serait riches.",
       "Les champs sont vastes, mes bottes sont petites.",
       "Je bêchais si vite que le vent m'a salué.",
       "Encore une botte de foin et je monte de niveau !",
       "La charrue et moi, on ne fait plus qu'un.",
-      "Je cours entre les sillons comme un lapin nerveux.",
-      "Le blé pousse, mes muscles aussi.",
+      "On m'a demandé de repeindre des palissades pour m'entrainer, c'est idiot !",
+      "Le blé pousse à l'infini, c'est bizarre !",
       "Mon seau est plein, mon courage aussi.",
       "Le soleil tape fort, mais je tape plus fort !",
       "J'ai juré fidélité au râteau.",
       "Le champ m'appelle, je réponds présent.",
-      "J'ai dompté une mule récalcitrante. Presque.",
-      "La terre est dure, mon front l'est aussi.",
-      "J'ai compté les sillons : beaucoup trop.",
+      "J'aimerais bien que tu restes, on va manger des chips.",
+      "Il y'a une contrée qui s'appelle le Nihon, il parait que c'est le meilleur pays du monde.",
+      "Je crois que j'ai perdu mon épée dans une botte de foin...",
       "Chaque graine plantée est une victoire.",
       "J'ai sauvé un épouvantail de l'ennui.",
-      "La brouette grince, moi je chante.",
-      "J'ai couru plus que le coq ce matin !",
+      "Je me demande si le village de Tarare sera une grande capitale du monde un jour ?",
+      "J'ai rêvé d'un endroit où des gens passaient la journée à bouger leurs doigts devant des dalles de lumière, n'importe quoi.",
       "Si je continue, on pourra acheter un second râteau."
     ]
   },
@@ -192,11 +198,63 @@
     "castleReq": "Niveau 3 requis pour impressionner le château.",
     "castleHint": "Récompenses élevées et loot rare.",
     "dungeonFight": "Affronter un monstre",
+    "purchaseTitle": "Équipement acheté",
+    "purchaseNotice": "{item} acheté ! Équipe-le depuis l'inventaire.",
+    "abilitiesTitle": "Compétences & magies",
+    "abilitiesEmpty": "Aucune compétence débloquée pour l'instant.",
+    "abilityMana": "Coût : {cost} mana",
+    "abilityCooldown": "Recharge : {time}s",
+    "abilitySkill": "Compétence",
+    "abilityRequiresMagic": "Requiert une arme magique",
+    "abilityRequiresRanged": "Requiert une arme à distance",
+    "abilityRequiresMelee": "Requiert une arme de corps à corps",
     "monster": "Monstre",
     "monsterHp": "PV monstre",
     "yourHp": "Vos PV",
     "battleLog": "Journal d'aventure",
     "battleEmpty": "Aucun événement récent."
+  },
+  "abilities": {
+    "powerStrike": {
+      "name": "Coup puissant",
+      "desc": "Une frappe brutale qui profite de la force du héros."
+    },
+    "preciseShot": {
+      "name": "Tir précis",
+      "desc": "Une attaque agile qui vise les points faibles."
+    },
+    "firebolt": {
+      "name": "Éclair de feu",
+      "desc": "Un projectile de feu alimenté par l'intelligence."
+    },
+    "healingLight": {
+      "name": "Lueur guérisseuse",
+      "desc": "Une prière lumineuse qui restaure les forces."
+    },
+    "whirlwind": {
+      "name": "Tourbillon",
+      "desc": "Une attaque circulaire qui déstabilise l'ennemi."
+    },
+    "shieldBash": {
+      "name": "Coup de bouclier",
+      "desc": "Un choc brutal qui met l'adversaire sous pression."
+    },
+    "volley": {
+      "name": "Salve",
+      "desc": "Une volée de flèches pour percer les défenses."
+    },
+    "arcaneMissile": {
+      "name": "Projectile arcanique",
+      "desc": "Un trait d'énergie pure qui frappe avec précision."
+    },
+    "frostNova": {
+      "name": "Nova de givre",
+      "desc": "Un souffle glacial qui brise le rythme de l'ennemi."
+    },
+    "manaShield": {
+      "name": "Bouclier de mana",
+      "desc": "Un voile magique qui protège le héros."
+    }
   },
   "castleQuest": {
     "intro": {
@@ -270,10 +328,16 @@
     "bronzeDagger": "Dague de bronze",
     "oakStaff": "Bâton de chêne",
     "hunterBow": "Arc du chasseur",
+    "recurveBow": "Arc recourbé",
+    "longbow": "Arc long",
     "ironSpear": "Lance de fer",
     "arcaneWand": "Baguette arcanique",
     "warhammer": "Marteau de guerre",
+    "knightBlade": "Lame du chevalier",
+    "paladinGlaive": "Glaive du paladin",
     "crystalScepter": "Sceptre de cristal",
+    "emberStaff": "Bâton d'embrasement",
+    "archmageScepter": "Sceptre de l'archimage",
     "leatherArmor": "Armure de cuir",
     "paddedJerkin": "Pourpoint matelassé",
     "ironArmor": "Cotte de fer",
@@ -281,6 +345,9 @@
     "mageRobe": "Robe de mage",
     "reinforcedMail": "Cotte renforcée",
     "shadowCloak": "Cape d'ombre",
+    "wardenPlate": "Armure du gardien",
+    "rangerGarb": "Tenue du rôdeur",
+    "sageMantle": "Manteau du sage",
     "luckCharm": "Charme de chance",
     "silverAmulet": "Amulette d'argent",
     "scoutBadge": "Insigne d'éclaireur",
@@ -289,6 +356,10 @@
     "sageRing": "Anneau du sage",
     "phoenixFeather": "Plume de phénix",
     "royalSignet": "Sceau royal",
+    "battleMedal": "Médaille de bataille",
+    "marksmanToken": "Jeton du tireur",
+    "sorcererSeal": "Sceau du sorcier",
+    "emperorCharm": "Charme de l'empereur",
     "fallback": "Branche usée"
   },
   "monsters": {
@@ -330,6 +401,14 @@
     "battleHit": "{name} touche {monster} pour {damage} dégâts.",
     "battleMiss": "L'attaque de {name} rate {monster}.",
     "battleEvade": "{name} esquive l'attaque du {monster}.",
-    "battleMonsterHit": "Le {monster} frappe {name} et inflige {damage} dégâts."
+    "battleMonsterHit": "Le {monster} frappe {name} et inflige {damage} dégâts.",
+    "abilityUse": "{name} utilise {ability}.",
+    "abilityHit": "{name} touche {monster} avec {ability} pour {damage} dégâts.",
+    "abilityMiss": "{name} rate {monster} avec {ability}.",
+    "abilityHeal": "{name} récupère {heal} PV.",
+    "abilityShield": "{name} se protège et gagne {shield} PV temporaires.",
+    "abilityNoMana": "{name} n'a pas assez de mana pour {ability}.",
+    "abilityCooldown": "{ability} n'est pas encore rechargée.",
+    "abilityWrongWeapon": "{name} ne peut pas utiliser {ability} sans l'arme adéquate."
   }
 }

@@ -34,6 +34,19 @@ export type Equipment = {
   requirements?: Partial<Stats>;
 };
 
+export type AbilityType = "skill" | "spell";
+
+export type Ability = {
+  id: string;
+  type: AbilityType;
+  nameKey: string;
+  descriptionKey: string;
+  requiredLevel: number;
+  manaCost: number;
+  cooldownMs: number;
+  requiredWeapon: "melee" | "ranged" | "magic" | null;
+};
+
 export type Task = {
   name: string;
   endsAt: number;

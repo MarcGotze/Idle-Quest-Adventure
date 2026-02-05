@@ -5,6 +5,29 @@
     @click="emit('close')"
   >
     <div
+      v-if="purchaseNotice"
+      class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/70 p-6"
+      @click.stop
+    >
+      <div
+        class="w-full max-w-sm rounded-2xl border border-emerald-300/30 bg-slate-900/95 p-5 text-center text-sm text-emerald-100 shadow-2xl"
+      >
+        <div class="text-base font-semibold text-emerald-100">
+          {{ $t("modal.purchaseTitle") }}
+        </div>
+        <p class="mt-2 text-emerald-100/80">
+          {{ purchaseNotice }}
+        </p>
+        <button
+          type="button"
+          class="mt-4 inline-flex items-center justify-center rounded-full bg-emerald-400 px-4 py-2 text-xs font-semibold text-emerald-950"
+          @click="purchaseNotice = null"
+        >
+          {{ $t("actions.close") }}
+        </button>
+      </div>
+    </div>
+    <div
       class="no-scrollbar max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-emerald-300/20 bg-slate-900/95 p-6 shadow-2xl"
       @click.stop
     >
@@ -53,6 +76,12 @@
             <strong class="text-emerald-100">{{ character.mana }}</strong> /
             {{ effectiveStats.manaMax }}</span
           >
+        </div>
+        <div
+          v-if="purchaseNotice"
+          class="rounded-2xl border border-emerald-400/30 bg-emerald-500/20 p-3 text-xs text-emerald-100"
+        >
+          {{ purchaseNotice }}
         </div>
         <div
           v-if="currentTask"
@@ -137,7 +166,7 @@
                   type="button"
                   :class="tinyPrimaryActionClass"
                   :disabled="isBusy || gold < item.price"
-                  @click="buyEquipment(item)"
+                  @click="handleBuyEquipment(item)"
                 >
                   {{ $t("actions.buy") }}
                 </button>
@@ -452,6 +481,69 @@
                 {{ $t("actions.flee") }}
               </button>
             </div>
+            <div class="mt-4">
+              <div
+                class="text-[10px] font-semibold uppercase tracking-widest text-emerald-200/70"
+              >
+                {{ $t("modal.abilitiesTitle") }}
+              </div>
+              <p
+                v-if="abilities.length === 0"
+                class="mt-2 text-xs text-emerald-100/60"
+              >
+                {{ $t("modal.abilitiesEmpty") }}
+              </p>
+              <div v-else class="mt-2 grid gap-2 md:grid-cols-2">
+                <button
+                  v-for="ability in abilities"
+                  :key="ability.id"
+                  type="button"
+                  :class="tinySecondaryActionClass"
+                  :disabled="
+                    !battle!.isPlayerTurn ||
+                    isAbilityOnCooldown(ability.id) ||
+                    character.mana < ability.manaCost ||
+                    !abilityMatchesWeapon(ability)
+                  "
+                  @click="useAbility(ability.id)"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-semibold">{{
+                      t(ability.nameKey)
+                    }}</span>
+                    <span class="text-[10px] text-emerald-200/70">
+                      <template v-if="ability.type === 'spell'">
+                        {{
+                          $t("modal.abilityMana", { cost: ability.manaCost })
+                        }}
+                      </template>
+                      <template v-else>
+                        {{ $t("modal.abilitySkill") }}
+                      </template>
+                    </span>
+                  </div>
+                  <div class="text-[10px] text-emerald-100/60">
+                    {{ t(ability.descriptionKey) }}
+                  </div>
+                  <div
+                    v-if="ability.requiredWeapon"
+                    class="text-[10px] text-emerald-100/50"
+                  >
+                    {{ requiredWeaponLabel(ability.requiredWeapon) }}
+                  </div>
+                  <div
+                    v-if="isAbilityOnCooldown(ability.id)"
+                    class="text-[10px] text-emerald-100/60"
+                  >
+                    {{
+                      $t("modal.abilityCooldown", {
+                        time: abilityCooldownRemaining(ability.id),
+                      })
+                    }}
+                  </div>
+                </button>
+              </div>
+            </div>
             <ul
               class="mt-3 flex max-h-32 flex-col gap-1 overflow-auto text-xs text-emerald-100/80"
             >
@@ -494,9 +586,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import type {
+  Ability,
   BattleState,
   Equipment,
   Stats,
@@ -613,6 +706,10 @@ const props = defineProps<{
   startDungeonBattle: () => boolean;
   playerAttack: () => void;
   fleeBattle: () => void;
+  abilities: Ability[];
+  abilityCooldowns: Record<string, number>;
+  useAbility: (abilityId: string) => void;
+  abilityMatchesWeapon: (ability: Ability) => boolean;
 }>();
 
 const emit = defineEmits<{ close: [] }>();
@@ -733,6 +830,35 @@ const rarityClass = (rarity: Equipment["rarity"]) => {
   if (rarity === "rare") return "text-purple-300";
   if (rarity === "uncommon") return "text-emerald-200";
   return "text-slate-200";
+};
+
+const abilityCooldownRemaining = (abilityId: string) => {
+  const endsAt = props.abilityCooldowns[abilityId] ?? 0;
+  const remaining = Math.ceil((endsAt - Date.now()) / 1000);
+  return remaining > 0 ? remaining : 0;
+};
+
+const isAbilityOnCooldown = (abilityId: string) =>
+  abilityCooldownRemaining(abilityId) > 0;
+
+const requiredWeaponLabel = (required: Ability["requiredWeapon"]) => {
+  if (required === "magic") return t("modal.abilityRequiresMagic");
+  if (required === "ranged") return t("modal.abilityRequiresRanged");
+  if (required === "melee") return t("modal.abilityRequiresMelee");
+  return "";
+};
+
+const purchaseNotice = ref<string | null>(null);
+let purchaseTimeout: ReturnType<typeof setTimeout> | null = null;
+
+const handleBuyEquipment = (item: Equipment) => {
+  const purchased = props.buyEquipment(item);
+  if (!purchased) return;
+  purchaseNotice.value = t("modal.purchaseNotice", { item: t(item.name) });
+  if (purchaseTimeout) clearTimeout(purchaseTimeout);
+  purchaseTimeout = setTimeout(() => {
+    purchaseNotice.value = null;
+  }, 3500);
 };
 </script>
 

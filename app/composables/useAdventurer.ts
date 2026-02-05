@@ -119,11 +119,20 @@ export function useAdventurer(count: any) {
     t,
   });
 
-  const { startDungeonBattle, playerAttack, fleeBattle } = useDungeon({
+  const {
+    startDungeonBattle,
+    playerAttack,
+    fleeBattle,
+    useAbility,
+    abilitiesUnlocked,
+    cooldowns,
+    matchesWeapon,
+  } = useDungeon({
     battle,
     currentTask,
     effectiveStats,
     character,
+    equipment,
     addExp,
     count,
     inventory,
@@ -187,5 +196,9 @@ export function useAdventurer(count: any) {
     startDungeonBattle,
     playerAttack,
     fleeBattle,
+    useAbility,
+    abilitiesUnlocked,
+    abilityCooldowns: cooldowns,
+    abilityMatchesWeapon: matchesWeapon,
   };
 }
